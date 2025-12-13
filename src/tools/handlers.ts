@@ -24,7 +24,6 @@ export async function executeSearchRecalls(args: SearchRecallsArgs): Promise<Too
       classification: args.classification,
       limit,
     });
-    console.log("RESPONSE", response);
 
     const normalizedRecalls = normalizeRecalls(response.results || []);
 
@@ -63,7 +62,6 @@ export async function executeGetRecallStats(_args: GetRecallStatsArgs): Promise<
       fetchRecallCounts('recall_initiation_date.exact'),
       fetchRecallCounts('state.exact'),
     ]);
-    console.log("FIRM DATA", firmData);
 
     const stats = buildStatsFromCounts(
       totalCount,

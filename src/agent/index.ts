@@ -132,16 +132,13 @@ Always be helpful and accurate in your responses.`
           try {
             // Parse arguments
             const args = JSON.parse(toolCall.function.arguments);
-            console.log("TOOL args", args);
             // Get and execute the tool
             const tool = this.historyManager.getTool(toolName);
-            console.log("TOOL", tool);
             if (!tool) {
               throw new Error(`Unknown tool: ${toolName}`);
             }
 
             const result = await tool.execute(args);
-            console.log("TOOL result", result);
             // Add tool result to history
             this.historyManager.addToolResult(
               toolCall.id,
